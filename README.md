@@ -1,229 +1,113 @@
-# Credit-Card-Fraud-Detection
+💳 Credit Card Fraud Detection
 
-## Overview
+A Machine Learning project focused on identifying fraudulent credit card transactions using classification algorithms. The project explores transaction data, performs exploratory data analysis, trains machine learning models, and evaluates their performance on an imbalanced dataset.
 
-This project detects whether a credit card transaction is potentially fraudulent using machine learning techniques. The workflow includes data preprocessing, handling severe class imbalance, model training, evaluation, hyperparameter tuning, and model persistence for deployment.
+📌 Project Overview
 
-## Features
+Credit card fraud detection is an important challenge in financial systems. Fraudulent transactions represent only a small fraction of all transactions, making accurate detection difficult.
 
-* Data cleaning and preprocessing
-* Handling numerical and categorical transaction features
-* Feature scaling and transformation
-* Handling class imbalance using SMOTE
-* Training and evaluation of multiple machine learning models
-* Hyperparameter tuning for improved performance
-* Fraud transaction prediction on new data
-* Model serialization using Joblib
+This project aims to distinguish legitimate transactions from fraudulent ones using machine learning techniques.
 
-## Technologies Used
+🚀 Features
 
-* Python
-* Pandas
-* NumPy
-* Scikit-learn
-* Imbalanced-learn (SMOTE)
-* XGBoost
-* Joblib
-* Matplotlib
-* Seaborn
+- Data loading and preprocessing
+- Exploratory Data Analysis (EDA)
+- Fraudulent vs. legitimate transaction analysis
+- Machine learning model development
+- Model training and testing
+- Performance evaluation
+- Data visualization
 
-## Dataset
+🛠️ Technologies Used
 
-The dataset contains credit card transaction information such as:
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
+- Jupyter Notebook
 
-* Transaction Amount
-* Transaction Time
-* Transaction Features
-* Transaction Frequency
-* Encoded transaction attributes
-* Principal Component Analysis (PCA) features
+📂 Project Structure
 
-Target Variable:
+credit-card-fraud-detector/
+│
+├── README.md
+├── requirements.txt
+├── notebooks/
+│ └── credit_card_fraud_detection.ipynb
+└── data/
+└── creditcard.csv
 
-* **Class**
+Note: The structure above is illustrative. Adjust it to match the actual repository files.
 
-  * `0 = Legitimate Transaction`
-  * `1 = Fraudulent Transaction`
+📊 Dataset
 
-The dataset typically contains a highly imbalanced target variable, with fraudulent transactions representing only a small percentage of all transactions.
+The project uses the Credit Card Fraud Detection dataset.
 
-## Project Workflow
+Dataset characteristics:
 
-### 1. Data Preprocessing
+- 284,807 transactions
+- 30 input features
+- Target variable: "Class"
+- "0" represents legitimate transactions
+- "1" represents fraudulent transactions
 
-* Loaded and explored the transaction dataset
-* Checked for missing values and duplicate records
-* Removed unnecessary or duplicate data where required
-* Separated input features and target variable
-* Scaled numerical features using StandardScaler
-* Prepared the data for machine learning models
+The dataset contains anonymized transaction features and transaction amounts.
 
-### 2. Class Imbalance Handling
+Dataset source: "Kaggle - Credit Card Fraud Detection" (https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
 
-Credit card fraud datasets are highly imbalanced because legitimate transactions greatly outnumber fraudulent transactions.
+⚙️ Installation and Setup
 
-SMOTE (Synthetic Minority Over-sampling Technique) was applied to generate synthetic samples of fraudulent transactions and improve the model's ability to identify the minority class.
+1. Clone the Repository
 
-SMOTE was applied only to the training data to prevent data leakage.
+git clone https://github.com/srighanabellamkonda/credit-card-fraud-detector.git
 
-### 3. Model Training
+2. Navigate to the Project Directory
 
-The following machine learning models were trained and evaluated:
+cd credit-card-fraud-detector
 
-* Logistic Regression
-* Random Forest Classifier
-* Gradient Boosting Classifier
-* XGBoost Classifier
+3. Create a Virtual Environment
 
-The models were compared using fraud-focused evaluation metrics rather than relying only on accuracy.
+python -m venv venv
 
-### 4. Hyperparameter Tuning
+Activate it on Windows:
 
-Hyperparameter tuning was performed to improve model performance.
+venv\Scripts\activate
 
-Parameters such as:
+4. Install Dependencies
 
-* Number of estimators
-* Maximum tree depth
-* Learning rate
-* Minimum samples split
-* Minimum samples leaf
+pip install -r requirements.txt
 
-were tuned using techniques such as GridSearchCV or RandomizedSearchCV.
+5. Run Jupyter Notebook
 
-### 5. Best Model
+jupyter notebook
 
-The best-performing model was selected based on metrics such as:
+Open the project's notebook and execute the cells sequentially.
 
-* Precision
-* Recall
-* F1 Score
-* ROC-AUC
-* Confusion Matrix
+Make sure the dataset is downloaded and placed in the location expected by the notebook.
 
-For fraud detection, **Recall is particularly important** because failing to identify a fraudulent transaction can result in financial loss.
+📈 Model Evaluation
 
-### 6. Model Persistence
+The machine learning models can be evaluated using:
 
-The trained model was serialized using Joblib for later use in deployment and inference.
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Confusion Matrix
+- ROC-AUC Score
 
-```python
-from joblib import dump
+For fraud detection, precision and recall are particularly important because accuracy alone can be misleading when the dataset is highly imbalanced.
 
-dump(best_model, "credit_card_fraud_detection.pkl")
-```
+🔮 Future Improvements
 
-## Prediction Pipeline
+- Experiment with additional machine learning algorithms.
+- Improve handling of imbalanced datasets.
+- Perform hyperparameter tuning.
+- Develop a real-time fraud prediction system.
+- Build an interactive web application for predictions.
 
-The saved model can be loaded and used to predict whether a new transaction is fraudulent.
+Disclaimer: This project is intended for educational and research purposes and is not a production-ready financial fraud detection system.
 
-The prediction workflow automatically:
 
-1. Loads the trained model
-2. Applies the required preprocessing
-3. Processes the transaction features
-4. Predicts the transaction class
-5. Returns the fraud prediction
 
-Example:
-
-```python
-from joblib import load
-
-model = load("credit_card_fraud_detection.pkl")
-
-prediction = model.predict(new_transaction)
-
-if prediction[0] == 1:
-    print("Fraudulent Transaction")
-else:
-    print("Legitimate Transaction")
-```
-
-## Results
-
-The models were evaluated using:
-
-* Accuracy
-* Precision
-* Recall
-* F1 Score
-* ROC-AUC Score
-* Confusion Matrix
-
-Special attention was given to **Precision, Recall, and F1 Score** because the dataset contains a significant class imbalance.
-
-A confusion matrix was also used to analyze:
-
-* True Positives — Fraud correctly detected
-* True Negatives — Legitimate transactions correctly identified
-* False Positives — Legitimate transactions incorrectly flagged as fraud
-* False Negatives — Fraudulent transactions incorrectly classified as legitimate
-
-## How to Run
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/srighanabellamkonda/credit-card-fraud-detection.git
-cd credit-card-fraud-detection
-```
-
-### 2. Open the Notebook in Google Colab
-
-Upload or open:
-
-```text
-Credit_Card_Fraud_Detection.ipynb
-```
-
-### 3. Install Required Libraries
-
-```python
-!pip install pandas numpy scikit-learn imbalanced-learn xgboost joblib matplotlib seaborn
-```
-
-### 4. Upload the Dataset
-
-Upload the credit card transaction dataset to Google Colab and update the dataset path if necessary.
-
-### 5. Run All Cells
-
-Execute all notebook cells sequentially to:
-
-* Load and explore the dataset
-* Perform data preprocessing
-* Scale the features
-* Handle class imbalance using SMOTE
-* Train multiple machine learning models
-* Tune model hyperparameters
-* Evaluate model performance
-* Select the best-performing model
-* Generate fraud predictions
-
-### 6. Save the Trained Model
-
-```python
-from joblib import dump
-
-dump(best_model, "credit_card_fraud_detection.pkl")
-```
-
-### 7. Load the Model for Inference
-
-```python
-from joblib import load
-
-model = load("credit_card_fraud_detection.pkl")
-```
-
-## Output
-
-The trained model predicts whether a credit card transaction is fraudulent:
-
-* **0 → Legitimate Transaction**
-* **1 → Fraudulent Transaction**
-
-The model can be used to assist financial institutions and payment systems in identifying suspicious transactions and reducing potential financial losses.
-
-### THE END
