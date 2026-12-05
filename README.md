@@ -165,7 +165,7 @@ A confusion matrix was also used to analyze:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/credit-card-fraud-detection.git
+git clone https://github.com/srighanabellamkonda/credit-card-fraud-detection.git
 cd credit-card-fraud-detection
 ```
 
