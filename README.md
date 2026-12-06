@@ -1,4 +1,4 @@
-💳 Credit Card Fraud Detection
+💳 Credit Card Fraud Detection.
 
 A Machine Learning project focused on identifying fraudulent credit card transactions using classification algorithms. The project explores transaction data, performs exploratory data analysis, trains machine learning models, and evaluates their performance on an imbalanced dataset.
 
