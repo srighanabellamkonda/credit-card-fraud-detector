@@ -1,4 +1,4 @@
-💳 Credit Card Fraud Detection.
+💳 Credit Card Fraud Detection
 
 A Machine Learning project focused on identifying fraudulent credit card transactions using classification algorithms. The project explores transaction data, performs exploratory data analysis, trains machine learning models, and evaluates their performance on an imbalanced dataset.
 
@@ -33,10 +33,11 @@ credit-card-fraud-detector/
 │
 ├── README.md
 ├── requirements.txt
+├── .gitignore
 ├── notebooks/
-│ └── credit_card_fraud_detection.ipynb
+│   └── fraud_detector.ipynb
 └── data/
-└── creditcard.csv
+    └── creditcard.csv
 
 Note: The structure above is illustrative. Adjust it to match the actual repository files.
 
@@ -96,7 +97,8 @@ The machine learning models can be evaluated using:
 - F1-score
 - Confusion Matrix
 - ROC-AUC Score
-
+- PR-AUC Score
+  
 For fraud detection, precision and recall are particularly important because accuracy alone can be misleading when the dataset is highly imbalanced.
 
 🔮 Future Improvements
