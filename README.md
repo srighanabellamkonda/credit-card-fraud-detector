@@ -35,7 +35,7 @@ credit-card-fraud-detector/
 ├── requirements.txt
 ├── .gitignore
 ├── notebooks/
-│   └── fraud_detector.ipynb
+│   └── credit_card_fraud_detector.ipynb
 └── data/
     └── creditcard.csv
 
